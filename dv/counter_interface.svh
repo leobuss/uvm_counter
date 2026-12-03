@@ -22,7 +22,27 @@ interface counter_interface #(parameter int NBITS = 4) (input logic CLK);
         input nRST, clear, count_enable, overflow_val, count_out, overflow_flag;
     endclocking // cb_mon
 
-// --------------- Functional Coverage ----------------------------------------
+	// assertions
+
+	//checks synchronous clear
+	sva_clear: assert property (@(posedge CLK) disable iff (!nRST) clear |=> (count_out == 0))
+		else $error("Clear failed");
+
+	sva_stop_count: assert property (@(posedge CLK) disable iff (!nRST) (!clear && !count_enable) |=> (count_out == $past(count_out)))
+		else $error("kept counting when it shouldn't have");
+
+	sva_count: assert property (@(posedge CLK) disable iff (!nRST) (!clear && count_enable && (count_out + 1 <= overflow_val)) |=> (count_out == $past(count_out) + 1))
+		else $error("didn;t count");
+	
+	sva_rollover: assert property (@(posedge CLK) disable iff (!nRST) (!clear && count_enable && (count_out + 1 > overflow_val)) |=> (count_out == 1))
+		else $error("rollover failed");
+
+
+	sva_overflow: assert property (@(posedge CLK) disable iff (!nRST) 1'b1 |=> (overflow_flag == (count_out == $past(overflow_val))))
+		else $error("flag doesn't match count");
+			
+	
+// functional coverage
    localparam int MAX_VAL = (1 << NBITS) - 1; // makes bins more modular
    covergroup counter_covergroup @(posedge CLK);
       option.per_instance = 1;
