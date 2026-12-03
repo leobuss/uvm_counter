@@ -1,5 +1,5 @@
 # vsim -c -coverage work.tb_top -do "coverage save -onexit counter.ucdb; run -all; quit -f" 
-# Start time: 16:25:12 on Nov 16,2026
+# Start time: 14:35:49 on Dec 03,2026
 # ** Note: (vsim-3812) Design is being optimized...
 # //  Questa Sim-64
 # //  Version 2021.4 linux_x86_64 Oct 13 2021
@@ -75,5 +75,5 @@
 # ** Note: $finish    : /package/eda/mg/questa2021.4/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
 #    Time: 64845 ns  Iteration: 55  Instance: /tb_top
 # Saving coverage database on exit...
-# End time: 16:25:16 on Nov 16,2026, Elapsed time: 0:00:04
+# End time: 14:35:54 on Dec 03,2026, Elapsed time: 0:00:05
 # Errors: 0, Warnings: 0

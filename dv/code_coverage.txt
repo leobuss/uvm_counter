@@ -1,5 +1,5 @@
 QuestaSim-64 vcover 2021.4 Coverage Utility 2021.10 Oct 13 2021
-Start time: 16:25:16 on Nov 16,2026
+Start time: 14:35:54 on Dec 03,2026
 vcover report -details -codeAll -instance=/tb_top/dut counter.ucdb 
 Coverage Report by instance with details
 
@@ -111,5 +111,5 @@ Toggle Coverage      =     100.00% (30 of 30 bins)
 
 Total Coverage By Instance (filtered view): 100.00%
 
-End time: 16:25:16 on Nov 16,2026, Elapsed time: 0:00:00
+End time: 14:35:54 on Dec 03,2026, Elapsed time: 0:00:00
 Errors: 0, Warnings: 0
